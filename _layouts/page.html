@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% include header.html %}
+
+<main style="--bs-success-rgb: 34, 73, 52; --bs-success: rgb(34, 73, 52); font-family: var(--bs-body-font-family);">
+  <section class="bg-body-tertiary py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <article class="col-lg-9 col-xl-8">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb small">
+              <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Início</a></li>
+              <li class="breadcrumb-item active" aria-current="page">{{ page.title | escape }}</li>
+            </ol>
+          </nav>
+          <header class="mb-4">
+            <h1 class="article-title">{{ page.title | escape }}</h1>
+          </header>
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <div class="post-content">{{ content }}</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

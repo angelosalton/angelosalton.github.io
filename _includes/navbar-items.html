@@ -1,0 +1,6 @@
+{% assign active_key = include.active | default: page.nav_key %}
+{% for item in site.data.navigation %}
+  <li class="nav-item">
+    <a class="nav-link px-2" href="{% if item.url contains '://' %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}{% if active_key == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  </li>
+{% endfor %}

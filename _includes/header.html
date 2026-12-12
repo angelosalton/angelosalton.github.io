@@ -1,0 +1,10 @@
+<header style="--bs-success-rgb: 34, 73, 52; --bs-success: rgb(34, 73, 52); font-family: var(--bs-body-font-family);">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success py-3" aria-label="Navegação principal">
+    <div class="container flex-wrap">
+      <a class="navbar-brand fw-semibold" href="{{ '/' | relative_url }}">Angelo Salton</a>
+      <ul class="navbar-nav flex-row flex-wrap justify-content-end gap-1 ms-lg-auto">
+        {% include navbar-items.html active=include.active %}
+      </ul>
+    </div>
+  </nav>
+</header>

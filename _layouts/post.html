@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% include header.html active='blog' %}
+
+<main style="--bs-success-rgb: 34, 73, 52; --bs-success: rgb(34, 73, 52); font-family: var(--bs-body-font-family);">
+  <section class="bg-body-tertiary py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <article class="col-lg-9 col-xl-8">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb small">
+              <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Início</a></li>
+              <li class="breadcrumb-item"><a href="{{ '/blog/' | relative_url }}">Artigos</a></li>
+              <li class="breadcrumb-item active" aria-current="page">{{ page.title | escape }}</li>
+            </ol>
+          </nav>
+          <header class="mb-4{% if page.hero_image %} post-hero-header{% endif %}">
+            {% if page.hero_image %}
+              <img class="post-hero-image"
+                   src="{{ page.hero_image | relative_url }}"
+                   width="200"
+                   height="200"
+                   alt="{{ page.hero_image_alt | default: page.title | escape }}"
+                   loading="eager"
+                   decoding="async">
+            {% endif %}
+            <div class="post-hero-copy">
+              <p class="text-uppercase small text-success fw-semibold mb-2">
+                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+                {% if page.categories.size > 0 %} · {{ page.categories | join: " · " | capitalize }}{% endif %}
+              </p>
+              <h1 class="article-title">{{ page.title | escape }}</h1>
+              {% include post-tags.html post=page %}
+              {% if page.sample %}<span class="badge text-bg-light border mt-2">Exemplo</span>{% endif %}
+            </div>
+          </header>
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <div class="post-content">{{ content }}</div>
+              <hr class="my-4">
+              <a class="btn btn-outline-success" href="{{ '/blog/' | relative_url }}">Voltar para todos os artigos</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

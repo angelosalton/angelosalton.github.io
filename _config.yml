@@ -1,0 +1,7 @@
+title: Angelo Salton | Site pessoal
+description: Análise de mercado, economia e commodities.
+url: "https://angelosalton.github.io"
+baseurl: ""
+lang: pt
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
