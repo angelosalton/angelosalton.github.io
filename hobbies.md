@@ -13,4 +13,6 @@ hide_hero: true
 
 # Games
 
-[Ligas virtuais no Automobilista 2!](https://racecraft.online)
+[Ligas virtuais no Automobilista 2.](https://racecraft.online)
+
+[Desafios de xadrez.](https://www.chess.com/member/xeque100fundos)
